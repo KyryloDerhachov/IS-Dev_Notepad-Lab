@@ -1,0 +1,86 @@
+.profile-edit {
+    max-width: 750px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.avatar-section {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.avatar-preview {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 15px;
+    border: 3px solid #ddd;
+}
+
+.no-photo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 14px;
+    color: #777;
+    border: 3px solid #ddd;
+}
+
+#photo-upload {
+    display: none;
+}
+.form-group {
+  position: relative;
+  padding-bottom: 18px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+.required {
+    color: red;
+}
+
+input.error {
+    border-color: red;
+}
+.field-error {
+  color: #e74c3c;
+  font-size: 0.85rem;
+}
+
+
+
+.general.error {
+  background: #fee;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .form-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

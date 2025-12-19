@@ -37,7 +37,7 @@ namespace AuthAppTest.Integration
 
             response.StatusCode.Should().Be(HttpStatusCode.OK);
 
-            var result = await response.Content.ReadFromJsonAsync<LoginResult>();
+            var result = await response.Content.ReadFromJsonAsync<LoginResponse>();
             result.Should().NotBeNull();
             result!.Success.Should().BeTrue();
             result.ErrorMessage.Should().BeNull();
@@ -52,7 +52,7 @@ namespace AuthAppTest.Integration
             var response = await _client.PostAsJsonAsync("/api/auth/login", request);
 
             response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
-            var result = await response.Content.ReadFromJsonAsync<LoginResult>();
+            var result = await response.Content.ReadFromJsonAsync<LoginResponse>();
             result.Should().NotBeNull();
             result.ErrorMessage.Should().Contain("Wrong");
         }

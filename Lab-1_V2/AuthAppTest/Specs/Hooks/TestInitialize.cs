@@ -18,7 +18,6 @@ public class TestInitialize
         _factory = new CustomWebApplicationFactory();
         Client = _factory.CreateClient();
         container.RegisterInstanceAs(Client);
-
         Console.WriteLine("Go");
     }
 

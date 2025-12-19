@@ -3,12 +3,14 @@ using AuthApp.Application.Services;
 using AuthApp.Domain.Interfaces;
 using Microsoft.Extensions.Logging;
 using AuthApp.Domain.Entities;
+using AuthApp.Application.Interfaces;
 
 namespace AuthAppTest.Unit.Application.Services
 {
     public class AuthServiceUnitTests
     {
         private readonly Mock<IUserRepository> _userRepositoryMock;
+        private readonly Mock<IJwtService> _jwtServiceMock;
         private readonly Mock<ILogger<AuthService>> _loggerMock;
         private readonly AuthService _authService;
 
@@ -16,7 +18,8 @@ namespace AuthAppTest.Unit.Application.Services
         {
             _userRepositoryMock = new Mock<IUserRepository>();
             _loggerMock = new Mock<ILogger<AuthService>>();
-            _authService = new AuthService(_userRepositoryMock.Object, _loggerMock.Object);
+            _jwtServiceMock = new Mock<IJwtService>();
+            _authService = new AuthService(_userRepositoryMock.Object, _loggerMock.Object, _jwtServiceMock.Object);
         }
 
         [Fact]

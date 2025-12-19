@@ -9,7 +9,8 @@ public static class SerilogConfig
         host.UseSerilog((context, configuration) =>
         {
             configuration
-                //.WriteTo.Console()
+                
+                .WriteTo.Console()
                 .WriteTo.File("logs/log-.txt", rollingInterval: RollingInterval.Day)
                 .MinimumLevel.Information();
         });

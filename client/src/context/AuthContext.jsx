@@ -1,31 +1,42 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { authApi } from '../services/api';
 
 const AuthContext = createContext();
 
 export const useAuth = () => useContext(AuthContext);
 
 export const AuthProvider = ({ children }) => {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const auth = localStorage.getItem('isAuthenticated') === 'true';
-    setIsAuthenticated(auth);
+    const token = localStorage.getItem('access_token');
+    if (token) {
+      setUser({ token });
+    }
     setLoading(false);
   }, []);
 
-  const login = () => {
-    localStorage.setItem('isAuthenticated', 'true');
-    setIsAuthenticated(true);
+  const login = async (username, password) => {
+    const result = await authApi.login(username, password);
+    if (result.success) {
+      const { token } = result.data;
+      localStorage.setItem('access_token', token);
+      setUser({ token });
+      return { success: true };
+    }
+    return result;
   };
 
   const logout = () => {
-    localStorage.removeItem('isAuthenticated');
-    setIsAuthenticated(false);
+    localStorage.removeItem('access_token');
+    setUser(null);
   };
 
+  const isAuthenticated = !!user;
+
   return (
-    <AuthContext.Provider value={{ isAuthenticated, login, logout, loading }}>
+    <AuthContext.Provider value={{ user, isAuthenticated, login, logout, loading }}>
       {children}
     </AuthContext.Provider>
   );

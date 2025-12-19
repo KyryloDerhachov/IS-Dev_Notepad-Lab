@@ -29,6 +29,10 @@ public class AuthController : ControllerBase
             return Unauthorized(result);
         }
 
-        return Ok(new { success = true });
+        return Ok(new
+        {
+            success = true,
+            token = result.token,
+        });
     }
 }

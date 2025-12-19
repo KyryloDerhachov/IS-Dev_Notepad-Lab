@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { authApi } from '../services/api';
+import '../styles/loginForm.css';
 
 const LoginForm = () => {
   const [username, setUsername] = useState('');
@@ -16,15 +16,13 @@ const LoginForm = () => {
     setError('');
     setLoading(true);
 
-    const result = await authApi.login(username, password);
+    const result = await login(username, password);
 
     if (result.success) {
-      login();
       navigate('/dashboard');
     } else {
-      setError(result.error);
+      setError(result.error || 'Ошибка входа');
     }
-
     setLoading(false);
   };
 
