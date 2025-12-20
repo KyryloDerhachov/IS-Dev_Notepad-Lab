@@ -23,14 +23,14 @@ public class ProfileSteps
     [BeforeScenario]
     public void BeforeScenario()
     {
-        _client.DefaultRequestHeaders.Authorization = null; // очищаем на всякий
+        _client.DefaultRequestHeaders.Authorization = null;
         _currentToken = null;
     }
 
     [Given(@"there is a registered and authenticated user with username ""(.*)"" and password ""(.*)""")]
     public async Task GivenThereIsARegisteredAndAuthenticatedUser(string username, string password)
     {
-        // 1. Создаём пользователя в БД
+
         using var scope = TestInitialize._factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
@@ -41,22 +41,21 @@ public class ProfileSteps
             await db.SaveChangesAsync();
         }
 
-        var user = new User(username, password); // пароль хешируется в конструкторе или сервисе
+        var user = new User(username, password);
         db.Users.Add(user);
         await db.SaveChangesAsync();
 
-        // 2. Логинимся через API и получаем токен
         var loginPayload = new { username, password };
         var loginResponse = await _client.PostAsJsonAsync("/api/auth/login", loginPayload);
 
-        loginResponse.EnsureSuccessStatusCode(); // если упадёт — сразу видим ошибку логина
+        loginResponse.EnsureSuccessStatusCode();
 
         var loginContent = await loginResponse.Content.ReadAsStringAsync();
         var loginJson = JObject.Parse(loginContent);
 
         _currentToken = loginJson["token"]!.ToString();
 
-        // 3. Устанавливаем Bearer токен для всех последующих запросов
+
         _client.DefaultRequestHeaders.Authorization =
             new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", _currentToken);
     }
@@ -91,13 +90,11 @@ public class ProfileSteps
     [When(@"an unauthenticated client requests GET ""(.*)""")]
     public async Task WhenUnauthenticatedRequest(string endpoint)
     {
-        // Создаём чистый клиент без токена
         var unauthClient = TestInitialize._factory.CreateClient();
         _response = await unauthClient.GetAsync(endpoint);
         await ParseResponseBody();
     }
 
-    // Остальные Then шаги остаются без изменений
     [Then(@"the HTTP status code is (\d+)")]
     public async Task ThenStatusCodeAsync(int statusCode)
     {
