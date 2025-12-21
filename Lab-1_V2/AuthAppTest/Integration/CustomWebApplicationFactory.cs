@@ -13,6 +13,12 @@ namespace AuthAppTest.Integration
 {
     public class CustomWebApplicationFactory : WebApplicationFactory<Program>
     {
+        private readonly string _dbName;
+
+        public CustomWebApplicationFactory()
+        { 
+            _dbName = Guid.NewGuid().ToString(); 
+        }
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
             builder.UseEnvironment("Testing");
@@ -29,7 +35,7 @@ namespace AuthAppTest.Integration
                 if (contextDescriptor != null)
                     services.Remove(contextDescriptor);
                 services.AddDbContext<AppDbContext>(options =>
-                    options.UseInMemoryDatabase("TestDb"));
+                    options.UseInMemoryDatabase(_dbName));
        
             });
         }

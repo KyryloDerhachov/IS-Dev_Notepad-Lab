@@ -3,8 +3,6 @@ Feature: User Authentication
   I want to be able to log in to the system
   So that I can access protected resources
 
-
-
 Scenario: Successful login with valid credentials
   Given a user exists with username testuser and password password
   When I send a POST request to /api/auth/login with the following data:

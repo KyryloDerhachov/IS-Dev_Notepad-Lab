@@ -40,7 +40,7 @@ namespace AuthAppTest.Integration
             var result = await response.Content.ReadFromJsonAsync<LoginResponse>();
             result.Should().NotBeNull();
             result!.Success.Should().BeTrue();
-            result.ErrorMessage.Should().BeNull();
+            result.token.Should().NotBeNull();
         }
 
         [Fact]

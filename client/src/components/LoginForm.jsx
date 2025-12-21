@@ -21,7 +21,7 @@ const LoginForm = () => {
     if (result.success) {
       navigate('/dashboard');
     } else {
-      setError(result.error || 'Ошибка входа');
+      setError(result.error || 'Login error');
     }
     setLoading(false);
   };

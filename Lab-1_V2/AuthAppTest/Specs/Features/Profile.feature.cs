@@ -141,7 +141,7 @@ this.ScenarioInitialize(scenarioInfo);
   testRunner.Given("there is a registered and authenticated user with username \"testuser2\" and passwo" +
                         "rd \"password\"", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line hidden
-                TechTalk.SpecFlow.Table table3 = new TechTalk.SpecFlow.Table(new string[] {
+                TechTalk.SpecFlow.Table table5 = new TechTalk.SpecFlow.Table(new string[] {
                             "NickName",
                             "FirstName",
                             "LastName",
@@ -149,7 +149,7 @@ this.ScenarioInitialize(scenarioInfo);
                             "Sex",
                             "Status",
                             "PhotoUrl"});
-                table3.AddRow(new string[] {
+                table5.AddRow(new string[] {
                             "CoolNick",
                             "TestName",
                             "TestLName",
@@ -159,7 +159,7 @@ this.ScenarioInitialize(scenarioInfo);
                             ""});
 #line 15
   testRunner.When("the user updates their profile via PUT \"/api/profile\" using the following details" +
-                        ":", ((string)(null)), table3, "When ");
+                        ":", ((string)(null)), table5, "When ");
 #line hidden
 #line 18
   testRunner.Then("the HTTP status code is 200", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
@@ -196,7 +196,7 @@ this.ScenarioInitialize(scenarioInfo);
   testRunner.Given("there is a registered and authenticated user with username \"testuser3\" and passwo" +
                         "rd \"password\"", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line hidden
-                TechTalk.SpecFlow.Table table4 = new TechTalk.SpecFlow.Table(new string[] {
+                TechTalk.SpecFlow.Table table6 = new TechTalk.SpecFlow.Table(new string[] {
                             "NickName",
                             "FirstName",
                             "LastName",
@@ -204,7 +204,7 @@ this.ScenarioInitialize(scenarioInfo);
                             "Sex",
                             "Status",
                             "PhotoUrl"});
-                table4.AddRow(new string[] {
+                table6.AddRow(new string[] {
                             "",
                             "TestName",
                             "TestLName",
@@ -213,7 +213,7 @@ this.ScenarioInitialize(scenarioInfo);
                             "0",
                             ""});
 #line 24
- testRunner.When("the user attempts to update profile via PUT \"/api/profile\" with these details:", ((string)(null)), table4, "When ");
+ testRunner.When("the user attempts to update profile via PUT \"/api/profile\" with these details:", ((string)(null)), table6, "When ");
 #line hidden
 #line 27
   testRunner.Then("the HTTP status code is 400", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
@@ -250,7 +250,7 @@ this.ScenarioInitialize(scenarioInfo);
   testRunner.Given("there is a registered and authenticated user with username \"testuser4\" and passwo" +
                         "rd \"password\"", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line hidden
-                TechTalk.SpecFlow.Table table5 = new TechTalk.SpecFlow.Table(new string[] {
+                TechTalk.SpecFlow.Table table7 = new TechTalk.SpecFlow.Table(new string[] {
                             "NickName",
                             "FirstName",
                             "LastName",
@@ -258,7 +258,7 @@ this.ScenarioInitialize(scenarioInfo);
                             "Sex",
                             "Status",
                             "PhotoUrl"});
-                table5.AddRow(new string[] {
+                table7.AddRow(new string[] {
                             "CoolNick%:",
                             "TestName",
                             "TestLName",
@@ -268,7 +268,7 @@ this.ScenarioInitialize(scenarioInfo);
                             ""});
 #line 33
  testRunner.When("the user updates their profile via PUT \"/api/profile\" using the following details" +
-                        ":", ((string)(null)), table5, "When ");
+                        ":", ((string)(null)), table7, "When ");
 #line hidden
 #line 36
   testRunner.Then("the HTTP status code is 400", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");

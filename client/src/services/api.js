@@ -68,3 +68,34 @@ export const profileApi = {
     }
   },
 };
+
+export const notesApi = {
+  getNotes: async (titleFilter = '', dateFrom = '') => {
+    const params = new URLSearchParams();
+    if (titleFilter) params.append('titleFilter', titleFilter);
+    if (dateFrom) params.append('dateFrom', dateFrom);
+
+    const response = await api.get(`/notes?${params.toString()}`);
+    return response.data;
+  },
+
+  getNote: async (id) => {
+    const response = await api.get(`/notes/${id}`);
+    return response.data;
+  },
+
+  createNote: async (data) => {
+    const response = await api.post('/notes', data);
+    return response.data;
+  },
+
+  updateNote: async (id, data) => {
+    const response = await api.put(`/notes/${id}`, data);
+    return response.data;
+  },
+
+  deleteNote: async (id) => {
+    const response = await api.delete(`/notes/${id}`);
+    return response.data;
+  },
+};

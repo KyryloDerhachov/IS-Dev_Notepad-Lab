@@ -23,14 +23,13 @@ public class ProfileSteps
     [BeforeScenario]
     public void BeforeScenario()
     {
-        _client.DefaultRequestHeaders.Authorization = null;
+        _client.DefaultRequestHeaders.Authorization = null; 
         _currentToken = null;
     }
 
     [Given(@"there is a registered and authenticated user with username ""(.*)"" and password ""(.*)""")]
     public async Task GivenThereIsARegisteredAndAuthenticatedUser(string username, string password)
     {
-
         using var scope = TestInitialize._factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
@@ -48,8 +47,7 @@ public class ProfileSteps
         var loginPayload = new { username, password };
         var loginResponse = await _client.PostAsJsonAsync("/api/auth/login", loginPayload);
 
-        loginResponse.EnsureSuccessStatusCode();
-
+        loginResponse.EnsureSuccessStatusCode(); 
         var loginContent = await loginResponse.Content.ReadAsStringAsync();
         var loginJson = JObject.Parse(loginContent);
 

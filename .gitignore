@@ -16,6 +16,7 @@ Thumbs.db
 
 /Lab-1_V2/.vs
 /Lab-1_V2/AuthApp/bin
+/Lab-1_V2/AuthApp/wwwroot
 /Lab-1_V2/AuthApp/logs
 /Lab-1_V2/AuthApp/obj
 
