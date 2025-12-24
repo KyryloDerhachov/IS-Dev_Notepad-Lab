@@ -8,8 +8,9 @@ const LoginForm = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { login, isAdmin } = useAuth();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -21,8 +22,9 @@ const LoginForm = () => {
     if (result.success) {
       navigate('/dashboard');
     } else {
-      setError(result.error || 'Login error');
+      setError(result.error || 'Login failed. Please try again.');
     }
+
     setLoading(false);
   };
 
@@ -31,7 +33,7 @@ const LoginForm = () => {
       <h2>Login</h2>
       <form onSubmit={handleSubmit}>
         <div className="form-group">
-          <label htmlFor="username">Username:</label>
+          <label htmlFor="username">Username</label>
           <input
             type="text"
             id="username"
@@ -39,10 +41,12 @@ const LoginForm = () => {
             onChange={(e) => setUsername(e.target.value)}
             required
             disabled={loading}
+            placeholder="Enter your username"
           />
         </div>
+
         <div className="form-group">
-          <label htmlFor="password">Password:</label>
+          <label htmlFor="password">Password</label>
           <input
             type="password"
             id="password"
@@ -50,13 +54,32 @@ const LoginForm = () => {
             onChange={(e) => setPassword(e.target.value)}
             required
             disabled={loading}
+            placeholder="Enter your password"
           />
         </div>
+
         <button type="submit" className="btn" disabled={loading}>
-          {loading ? 'Login...' : 'Login'}
+          {loading ? 'Logging in...' : 'Login'}
         </button>
       </form>
-      {error && <div className="error">{error}</div>}
+
+      {error && (
+        <div className="error">
+          {error.includes('Wrong username or password') || error.includes('Login failed') ? (
+            <>
+              <strong>Invalid credentials.</strong><br />
+              Please check your username and password and try again.
+            </>
+          ) : error.includes('access') || error.toLowerCase().includes('blocked') ? (
+            <>
+              <strong>Access denied.</strong><br />
+              Your account is disabled.
+            </>
+          ) : (
+            error
+          )}
+        </div>
+      )}
     </div>
   );
 };

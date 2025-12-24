@@ -27,7 +27,10 @@ public class AuthService : IAuthService
             _logger.LogWarning("Failed login attempt for user: {Username}", username);
             return new LoginResponse(false, "Wrong username or password");
         }
-
+        if (!user.HasAccess())
+        {
+            return new LoginResponse(false, "Your account is disabled.");
+        }
         _logger.LogInformation("Successful user login: {Username}", username);
         var token = _jwtService.GenerateToken(user);
         return new LoginResponse(true, token: token);

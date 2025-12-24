@@ -6,7 +6,7 @@ import '../styles/dashboard.css';
 
 const Dashboard = () => {
   const navigate = useNavigate();
-  const { logout } = useAuth();
+  const { logout, userAuth, isAdmin } = useAuth();
 
   const [user, setUser] = useState(null);
   const [notes, setNotes] = useState([]);
@@ -38,6 +38,9 @@ const Dashboard = () => {
       }
     };
     loadProfile();
+      if (isAdmin) {
+        navigate('/admin');
+      }
   }, []);
 
 

@@ -3,14 +3,17 @@ namespace AuthApp.Domain.Entities;
 public class User
 {
     public Guid Id { get; private set; }
-    public string Username { get; private set; }
-    public string Password { get; private set; }
+    public string Username { get; internal set; }
+    public string Password { get; internal set; }
     public string? NickName { get; set; }
     public string? FirstName { get; set; }
     public string? LastName { get; set; }
     public DateOnly DateOfBirth { get; set; }
     public Sex Sex { get; set; }
     public UserStatus Status { get; set; }
+    
+    public bool IsActive { get; internal set; } = true;
+    public string Role { get; internal set; } = "regularUser";
     
     public string? Photo { get; set; }
 
@@ -26,7 +29,11 @@ public class User
     {
         return password.Equals(Password);
     }
-    
+    public bool IsAdmin() => 
+        string.Equals(Role, "admin", StringComparison.OrdinalIgnoreCase);
+
+    public bool HasAccess() => 
+        IsActive || IsAdmin();
 }
 public enum Sex
     {

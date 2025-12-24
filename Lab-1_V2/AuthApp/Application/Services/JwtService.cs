@@ -30,7 +30,9 @@ namespace AuthApp.Application.Services
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
             new Claim(ClaimTypes.Name, user.Username),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-            new Claim(JwtRegisteredClaimNames.Iat, DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString(), ClaimValueTypes.Integer64)
+            new Claim(JwtRegisteredClaimNames.Iat, DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString(), ClaimValueTypes.Integer64),
+            new Claim("has_access", user.HasAccess().ToString()),
+            new Claim(ClaimTypes.Role, user.Role ?? "regularUser")
         };
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_secretKey));

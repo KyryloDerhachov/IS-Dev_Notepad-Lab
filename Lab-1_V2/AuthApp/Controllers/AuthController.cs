@@ -20,7 +20,7 @@ public class AuthController : ControllerBase
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginRequest request)
     {
-        _logger.LogInformation("User login request received: {Username}", request.Username);
+        _logger.LogInformation("User login request received: {Username} {pass}", request.Username, request.Password );
         var result = await _authService.LoginAsync(request.Username, request.Password);
 
         if (!result.Success)

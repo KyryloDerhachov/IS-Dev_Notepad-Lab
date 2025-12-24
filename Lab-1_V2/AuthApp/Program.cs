@@ -9,10 +9,13 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Serilog;
+using MongoDB.Bson;
+using MongoDB.Bson.Serialization;
+using MongoDB.Bson.Serialization.Serializers;
 using System;
 
 var builder = WebApplication.CreateBuilder(args);
-
+BsonSerializer.RegisterSerializer(new GuidSerializer(BsonType.String));
 var jwtSettings = builder.Configuration.GetSection("JwtSettings");
 var secretKey = jwtSettings["SecretKey"] ?? "g7Kp2Qm-u9xL4tA-vRb8CfW-uNjSHd3-";
 var issuer = jwtSettings["Issuer"] ?? "AuthApp";
@@ -37,7 +40,14 @@ builder.Services.AddAuthentication(options =>
         };
     });
 
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("AdminOnly", policy =>
+        policy.RequireRole("admin"));
+
+    options.AddPolicy("RequireAccess", policy =>
+        policy.RequireClaim("has_access", "True"));
+});
 
 builder.Services.AddCors(options =>
 {
@@ -52,23 +62,57 @@ builder.Host.UseSerilog();
 SerilogConfig.Configure(builder.Host);
 
 builder.Services.AddControllers();
-if (!builder.Environment.IsEnvironment("Testing"))
+
+if (args.Contains("--migrate"))
 {
     builder.Services.AddDbContext<AppDbContext>(options =>
-        options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+    builder.Services.AddScoped<MigrationService>();
 }
-builder.Services.AddScoped<IUserRepository, UserRepository>();
+
+var useMongo = builder.Configuration.GetValue<bool>("UseMongoDB", false);
+if (useMongo)
+{
+
+    builder.Services.AddSingleton<MongoDbContext>();
+
+    builder.Services.AddScoped<IUserRepository, MongoUserRepository>();
+    builder.Services.AddScoped<INoteRepository, MongoNoteRepository>();
+
+}
+else
+{
+    if (!builder.Environment.IsEnvironment("Testing"))
+    {
+        builder.Services.AddDbContext<AppDbContext>(options =>
+        options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+    }
+    builder.Services.AddScoped<IUserRepository, UserRepository>();
+    builder.Services.AddScoped<INoteRepository, NoteRepository>();
+}
+
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IJwtService, JwtService>();
 builder.Services.AddScoped<IProfileService, ProfileService>();
 builder.Services.AddScoped<INoteService, NoteService>();
-builder.Services.AddScoped<INoteRepository, NoteRepository>();
+builder.Services.AddScoped<IAdminService, AdminService>();
+
+
 
 var app = builder.Build();
 app.UseCors("AllowReactApp");
 app.UseSerilogRequestLogging();
 app.UseStaticFiles();
 app.MapControllers();
+
+if (args.Contains("--migrate"))
+{
+    using var scope = app.Services.CreateScope();
+    var migrator = scope.ServiceProvider.GetRequiredService<MigrationService>();
+    await migrator.MigrateAsync();
+    return;
+}
+
 app.Run();
 
 public partial class Program { }

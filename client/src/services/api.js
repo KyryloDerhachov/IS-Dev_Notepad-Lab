@@ -99,3 +99,80 @@ export const notesApi = {
     return response.data;
   },
 };
+
+export const adminApi = {
+  getAllUsers: async () => {
+    try {
+      const res = await api.get('/admin/users');
+      return { success: true, data: res.data };
+    } catch (err) {
+      return {
+        success: false,
+        error: err.response?.data?.message || 'Failed to load users',
+      };
+    }
+  },
+
+  setUserRole: async (userId, role) => {
+    try {
+      const res = await api.put(`/admin/users/${userId}/role`, `"${role}"`, {
+        headers: { 'Content-Type': 'application/json' },
+      });
+      return { success: true, data: res.data };
+    } catch (err) {
+      return {
+        success: false,
+        error: err.response?.data?.message || 'Failed to update role',
+      };
+    }
+  },
+
+  setUserAccess: async (userId, grant) => {
+    try {
+      const res = await api.put(`/admin/users/${userId}/access`, grant);
+      return { success: true, data: res.data };
+    } catch (err) {
+      return {
+        success: false,
+        error: err.response?.data?.message || 'Failed to update access',
+      };
+    }
+  },
+
+  getUsers: async () => {
+    const res = await api.get('/admin/users');
+    return res.data;
+  },
+
+  createUser: async (data) => {
+    const res = await api.post('/admin/users', data);
+    return res.data;
+  },
+
+  updateUser: async (id, data) => {
+    const res = await api.put(`/admin/users/${id}`, data);
+    return res.data;
+  },
+
+  deleteUser: async (id) => {
+    const res = await api.delete(`/admin/users/${id}`);
+    return res.data;
+  },
+
+  setUserRole: async (userId, role) => {
+    const res = await api.put(
+      `/admin/users/${userId}/role`,
+      JSON.stringify(role),
+      { headers: { 'Content-Type': 'application/json' } }
+    );
+    return res.data;
+  },
+
+  setUserAccess: async (userId, isActive) => {
+    const res = await api.put(
+      `/admin/users/${userId}/access`,
+      isActive
+    );
+    return res.data;
+  }
+};

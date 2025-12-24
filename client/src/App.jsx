@@ -7,6 +7,7 @@ import LoginForm from './components/LoginForm';
 import Dashboard from './components/Dashboard';
 import ProfileEdit from './components/ProfileEdit';
 import ProfilePage from './components/ProfilePage.jsx';
+import AdminPanel from './components/AdminPanel';
 import './styles/global.css';
 
 function App() {
@@ -37,6 +38,14 @@ function App() {
               element={
                 <ProtectedRoute>
                   <ProfileEdit />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute requireAdmin={true}>
+                  <AdminPanel />
                 </ProtectedRoute>
               }
             />

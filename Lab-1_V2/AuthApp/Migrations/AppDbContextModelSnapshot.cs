@@ -64,6 +64,9 @@ namespace AuthApp.Migrations
                     b.Property<string>("FirstName")
                         .HasColumnType("text");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("LastName")
                         .HasColumnType("text");
 
@@ -75,6 +78,10 @@ namespace AuthApp.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("Photo")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<int>("Sex")
